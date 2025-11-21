@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuromi - La Conejita Traviesa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f0ff;
+            color: #5a2d81;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ffb6c1, #dda0dd);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid #5a2d81;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #5a2d81;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #ffb6c1;
+        }
+        
+        .subtitle {
+            color: #5a2d81;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            background-color: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(90, 45, 129, 0.1);
+            border: 3px solid #dda0dd;
+        }
+        
+        h2 {
+            color: #ff69b4;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #dda0dd;
+            padding-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .about-kuromi {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .kuromi-img {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .kuromi-desc {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .kuromi-face {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #5a2d81, #8a2be2);
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            border: 5px solid #ffb6c1;
+            box-shadow: 0 0 0 5px white, 0 0 20px rgba(90, 45, 129, 0.3);
+        }
+        
+        .kuromi-face::before, .kuromi-face::after {
+            content: "";
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 70px;
+            top: 50px;
+        }
+        
+        .kuromi-face::before {
+            left: 30px;
+        }
+        
+        .kuromi-face::after {
+            right: 30px;
+        }
+        
+        .kuromi-eye {
+            position: absolute;
+            width: 25px;
+            height: 35px;
+            background-color: #5a2d81;
+            border-radius: 50%;
+            top: 70px;
+        }
+        
+        .kuromi-eye.left {
+            left: 45px;
+        }
+        
+        .kuromi-eye.right {
+            right: 45px;
+        }
+        
+        .kuromi-mouth {
+            position: absolute;
+            width: 40px;
+            height: 10px;
+            background-color: #ff69b4;
+            border-radius: 10px;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .kuromi-skull {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .friend-card {
+            background: linear-gradient(to bottom, #ffb6c1, #dda0dd);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid #5a2d81;
+        }
+        
+        .friend-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(90, 45, 129, 0.2);
+        }
+        
+        .friend-name {
+            color: #5a2d81;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+        
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .merch-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid #ff69b4;
+        }
+        
+        .merch-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .merch-name {
+            color: #ff69b4;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        footer {
+            background: linear-gradient(to right, #ffb6c1, #dda0dd);
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            border-top: 5px solid #5a2d81;
+            color: #5a2d81;
+            font-weight: bold;
+        }
+        
+        .kuromi-quote {
+            font-style: italic;
+            color: #ff69b4;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 5px solid #ff69b4;
+            background-color: rgba(255, 182, 193, 0.2);
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .decoration {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .decoration-item {
+            width: 30px;
+            height: 30px;
+            background-color: #ff69b4;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .decoration-item::before {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #5a2d81;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        @media (max-width: 768px) {
+            .friends-grid, .merch-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-kuromi {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .friends-grid, .merch-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kuromi</h1>
+        <p class="subtitle">La conejita más traviesa y adorable de Sanrio</p>
+    </header>
+    
+    <div class="container">
+        <section>
+            <h2>ACERCA DE KUROMI</h2>
+            <div class="about-kuromi">
+                <div class="kuromi-img">
+                    <div class="kuromi-face">
+                        <div class="kuromi-skull"></div>
+                        <div class="kuromi-eye left"></div>
+                        <div class="kuromi-eye right"></div>
+                        <div class="kuromi-mouth"></div>
+                    </div>
+                </div>
+                <div class="kuromi-desc">
+                    <p>Kuromi es un personaje de Sanrio que se presenta como una conejita blanca con un capuchón negro de punk rock con una calavera rosa y una cola de diablillo. Aunque parece malvada, en realidad es muy dulce y traviesa.</p>
+                    <p>Nació el 10 de octubre y su signo zodiacal es Libra. Le encanta escribir en su diario y escuchar música punk. Su mejor amiga es Badtz-Maru, aunque a veces discuten.</p>
+                    
+                    <div class="kuromi-quote">
+                        "Puedo parecer mala, pero en realidad solo soy una chica dulce con un estilo único"
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>AMIGOS DE KUROMI</h2>
+            <p>Kuromi tiene varios amigos en el mundo de Sanrio, aunque a veces tiene sus diferencias con ellos.</p>
+            
+            <div class="friends-grid">
+                <div class="friend-card">
+                    <div class="friend-name">My Melody</div>
+                    <p>Su rival y mejor amiga. Aunque son muy diferentes, se llevan bien en el fondo.</p>
+                </div>
+                <div class="friend-card">
+                    <div class="friend-name">Badtz-Maru</div>
+                    <p>Su compañero de travesuras. Comparten el gusto por el estilo punk y rockero.</p>
+                </div>
+                <div class="friend-card">
+                    <div class="friend-name">Hello Kitty</div>
+                    <p>La amiga más famosa de Sanrio. Kuromi la admira en secreto.</p>
+                </div>
+                <div class="friend-card">
+                    <div class="friend-name">Cinnamoroll</div>
+                    <p>El perrito volador. Kuromi lo encuentra adorable aunque es muy diferente a ella.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>PRODUCTOS DE KUROMI</h2>
+            <p>Kuromi tiene una gran variedad de productos oficiales de Sanrio que puedes coleccionar.</p>
+            
+            <div class="merch-grid">
+                <div class="merch-item">
+                    <div class="merch-name">Peluches</div>
+                    <p>Adorables peluches de Kuromi en diferentes tamaños y estilos.</p>
+                </div>
+                <div class="merch-item">
+                    <div class="merch-name">Ropa y Accesorios</div>
+                    <p>Camisetas, mochilas y joyería con el estilo único de Kuromi.</p>
+                </div>
+                <div class="merch-item">
+                    <div class="merch-name">Material Escolar</div>
+                    <p>Cuadernos, lápices y estuches con diseños de Kuromi.</p>
+                </div>
+                <div class="merch-item">
+                    <div class="merch-name">Electrónicos</div>
+                    <p>Fundas para teléfono, auriculares y más con motivos de Kuromi.</p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="decoration">
+            <div class="decoration-item"></div>
+            <div class="decoration-item"></div>
+            <div class="decoration-item"></div>
+            <div class="decoration-item"></div>
+            <div class="decoration-item"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© Sanrio - Todos los derechos reservados</p>
+        <p>Kuromi y todos los personajes de Sanrio son marcas registradas</p>
+    </footer>
+</body>
+</html>
